@@ -1,0 +1,721 @@
+/* ============================================================
+   InterviewHire — Design System & Styles
+   ============================================================ */
+
+/* --- Font: Satoshi (variable) via Fontshare --- */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800,900&display=swap');
+
+/* --- Custom Properties --- */
+:root {
+  --bg:           #080808;
+  --surface:      #111111;
+  --border:       #222220;
+  --text-primary: #F2F2F0;
+  --text-secondary:#888884;
+  --border-field: #333330;
+  --gradient:     linear-gradient(105deg, #FF6B2B, #E8405A, #C9218F);
+  --font:         'Satoshi', system-ui, -apple-system, sans-serif;
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Hide default cursor on desktop for custom cursor */
+@media (pointer: fine) {
+  a, button, input, textarea, [data-hover] { cursor: none; }
+}
+/* Show default cursor on touch devices */
+@media (pointer: coarse) {
+  body { cursor: auto; }
+  a, button, input, textarea { cursor: auto; }
+  .custom-cursor { display: none !important; }
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; border: none; background: none; color: inherit; cursor: none; }
+input, textarea { font-family: inherit; background: none; border: none; color: var(--text-primary); outline: none; }
+
+/* --- Custom Cursor --- */
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+  transition: width 0.2s var(--ease-out), height 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.custom-cursor.hover {
+  width: 28px; height: 28px;
+  background: var(--gradient);
+  mix-blend-mode: exclusion;
+}
+
+/* --- Utility --- */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-line {
+  height: 2px;
+  background: var(--gradient);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* --- Section Wrapper --- */
+section {
+  position: relative;
+  width: 100%;
+}
+.section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
+}
+
+/* ============================================================
+   SECTION 1 — HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.15;
+}
+
+.hero .section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo {
+  width: 48px;
+  margin-bottom: clamp(32px, 6vh, 80px);
+}
+
+.hero-headline {
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(20px, 3vh, 36px);
+}
+.hero-headline .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.hero-sub {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: clamp(24px, 3vh, 40px);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* CTA Button — gradient border technique */
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 14px 36px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: transparent;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: color 0.22s ease, background 0.22s ease;
+  z-index: 1;
+}
+.cta-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  padding: 1.5px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.cta-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: -1;
+}
+.cta-pill:hover::after { opacity: 1; }
+.cta-pill:hover { color: #080808; }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.scroll-indicator svg {
+  width: 20px; height: 20px;
+  stroke: var(--text-secondary);
+  animation: pulse-chevron 2s ease-in-out infinite;
+}
+@keyframes pulse-chevron {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ============================================================
+   SECTION 2 — THE PROBLEM (Sticky)
+   ============================================================ */
+.problem-section {
+  position: relative;
+  height: 300vh;
+}
+.problem-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 120px);
+  width: 100%;
+  align-items: center;
+}
+.problem-left h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.problem-right {
+  position: relative;
+  min-height: 200px;
+}
+.problem-statement {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.problem-statement.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.problem-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ============================================================
+   SECTION 3 — THE PRODUCT
+   ============================================================ */
+.product-section {
+  position: relative;
+  padding: clamp(80px, 12vh, 160px) 0;
+  overflow: hidden;
+}
+.product-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+}
+.product-text {
+  z-index: 2;
+}
+.product-label {
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+.product-headline {
+  font-size: clamp(36px, 4.5vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(24px, 3vh, 40px);
+}
+.product-headline span { display: block; }
+
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.feature-pill {
+  position: relative;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.feature-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  padding: 1px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.product-image {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.product-image img {
+  width: 100%;
+  height: 70vh;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   SECTION 4 — HOW IT WORKS
+   ============================================================ */
+.how-section {
+  padding: clamp(80px, 12vh, 160px) 0;
+}
+.how-section .section-title {
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  margin-bottom: clamp(40px, 6vh, 80px);
+  text-align: center;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.how-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(28px, 3vw, 48px);
+  opacity: 0;
+  transform: translateY(60px);
+}
+.how-card .step-number {
+  font-size: clamp(48px, 4vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 24px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.how-card h3 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 700;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.how-card p {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   SECTION 5 — NUMBERS
+   ============================================================ */
+.numbers-section {
+  position: relative;
+  padding: clamp(80px, 14vh, 180px) 0;
+}
+.numbers-section .gradient-line-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  gap: 40px;
+}
+.stat-item {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.stat-number {
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+}
+.stat-label {
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   SECTION 6 — PHILOSOPHY
+   ============================================================ */
+.philosophy-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: clamp(60px, 10vh, 120px) 0;
+}
+.philosophy-quote {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  margin: 0 auto clamp(24px, 4vh, 48px);
+}
+.philosophy-quote .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  margin-right: 0.25em;
+}
+.philosophy-attribution {
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 400;
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* ============================================================
+   SECTION 7 — CONTACT
+   ============================================================ */
+.contact-section {
+  padding: clamp(80px, 14vh, 180px) 0;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 8vw, 140px);
+  align-items: start;
+}
+.contact-text h2 {
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(16px, 2vh, 28px);
+}
+.contact-text p {
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact-links a {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+  width: fit-content;
+  position: relative;
+}
+.contact-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--text-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.contact-links a:hover::after {
+  transform: scaleX(1);
+}
+.contact-links a:hover {
+  color: var(--text-primary);
+}
+
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.form-field {
+  position: relative;
+  padding-top: 18px;
+}
+.form-field label {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: all 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 0 10px;
+  font-size: 16px;
+  font-weight: 400;
+  border-bottom: 1px solid var(--border-field);
+  transition: border-color 0.3s ease;
+  resize: none;
+}
+.form-field textarea { min-height: 80px; }
+
+/* Gradient bottom border on focus */
+.form-field .field-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.form-field input:focus ~ .field-line,
+.form-field textarea:focus ~ .field-line {
+  transform: scaleX(1);
+}
+
+/* Float label on focus or when filled */
+.form-field input:focus ~ label,
+.form-field input:not(:placeholder-shown) ~ label,
+.form-field textarea:focus ~ label,
+.form-field textarea:not(:placeholder-shown) ~ label {
+  top: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: filter 0.18s ease, transform 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn:hover {
+  filter: brightness(1.1);
+  transform: scale(1.01);
+}
+.submit-btn .btn-text { transition: opacity 0.2s ease; }
+.submit-btn.sending .btn-text { opacity: 0; }
+.submit-btn .btn-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.submit-btn.sending .btn-loader { opacity: 1; }
+.submit-btn.done .btn-text { opacity: 0; }
+.submit-btn.done .btn-loader-done {
+  opacity: 1;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo { width: 32px; }
+.footer-copy {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+.footer-links a:hover { color: var(--text-primary); }
+
+/* ============================================================
+   RESPONSIVE — Mobile (< 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: clamp(36px, 11vw, 60px);
+  }
+
+  /* Problem: remove sticky, show all 3 statements normally */
+  .problem-section {
+    height: auto;
+  }
+  .problem-sticky {
+    position: relative;
+    height: auto;
+    padding: clamp(60px, 10vh, 100px) 0;
+  }
+  .problem-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .problem-right {
+    position: relative;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .problem-statement {
+    position: relative;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Product */
+  .product-content {
+    grid-template-columns: 1fr;
+  }
+  .product-image { order: -1; }
+  .product-image img { height: 50vh; }
+
+  /* How it works */
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Numbers */
+  .numbers-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterviewHire | The Interview, Redesigned. Autonomously.</title>
+  <meta name="description" content="AI interviewers with real-time lipsync. No scheduling. No fatigue. No bias. InterviewHire replaces the offline interview entirely." />
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="Logo.png" as="image" />
+  <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800,900&display=swap" as="style" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP + ScrollTrigger from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Favicon (inline gradient square) -->
+  <link rel="icon" href="Logo.png" type="image/png" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- Background -->
+    <div class="hero-bg">
+      <img src="assets/hero-bg.png" alt="" loading="eager" />
+    </div>
+
+    <div class="section-inner">
+      <!-- Logo -->
+      <img src="Logo.png" alt="InterviewHire" class="hero-logo" />
+
+      <!-- Headline -->
+      <h1 class="hero-headline">
+        <span class="line">The interview,</span>
+        <span class="line">redesigned.</span>
+        <span class="line"><span class="gradient-text">Autonomously.</span></span>
+      </h1>
+
+      <!-- Subhead -->
+      <p class="hero-sub">AI interviewers with real-time lipsync. No scheduling. No fatigue. No bias.</p>
+
+      <!-- CTA -->
+      <a href="#how" class="cta-pill" data-hover>See how it works</a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — THE PROBLEM
+       ============================================================ -->
+  <section class="problem-section" id="problem">
+    <div class="problem-sticky">
+      <div class="section-inner">
+        <div class="problem-grid">
+          <!-- Left: fixed headline -->
+          <div class="problem-left">
+            <h2>The old way<br />is costing you<br />more than time.</h2>
+          </div>
+
+          <!-- Right: swapping statements -->
+          <div class="problem-right">
+            <p class="problem-statement" data-idx="0">Interviewers average 4.2 hours per candidate. That is before offers, declines, and reschedules.</p>
+            <p class="problem-statement" data-idx="1">Bias enters every interview within the first 90 seconds. It is not a people problem. It is a process problem.</p>
+            <p class="problem-statement" data-idx="2">At scale, offline interviews do not slow hiring. They stop it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gradient divider -->
+    <div class="problem-divider"></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — THE PRODUCT
+       ============================================================ -->
+  <section class="product-section" id="product">
+    <div class="section-inner">
+      <div class="product-content">
+        <!-- Text -->
+        <div class="product-text">
+          <p class="product-label">meet your interviewer</p>
+          <h2 class="product-headline">
+            <span>Intelligent.</span>
+            <span>Consistent.</span>
+            <span>Always available.</span>
+          </h2>
+          <div class="feature-pills">
+            <span class="feature-pill">Real-time lipsync</span>
+            <span class="feature-pill">Adaptive questioning</span>
+            <span class="feature-pill">Instant reports</span>
+          </div>
+        </div>
+
+        <!-- Avatar -->
+        <div class="product-image">
+          <img src="assets/ai-avatar.png" alt="InterviewHire AI Interviewer" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4 — HOW IT WORKS
+       ============================================================ -->
+  <section class="how-section" id="how">
+    <div class="section-inner">
+      <p class="section-title">How it works</p>
+
+      <div class="how-grid">
+        <!-- Card 1 -->
+        <div class="how-card">
+          <div class="step-number">01</div>
+          <h3>Define the role</h3>
+          <p>Set the job requirements, desired competencies, and interview depth. InterviewHire builds the question architecture.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="how-card">
+          <div class="step-number">02</div>
+          <h3>Candidate meets the AI</h3>
+          <p>A lipsync-accurate AI interviewer conducts the session. Real-time, conversational, adaptive to every answer.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="how-card">
+          <div class="step-number">03</div>
+          <h3>You receive the report</h3>
+          <p>Scored transcripts, red flags, and ranked shortlists. Before your coffee is cold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 — NUMBERS
+       ============================================================ -->
+  <section class="numbers-section" id="numbers">
+    <div class="gradient-line-top"></div>
+
+    <div class="section-inner">
+      <div class="numbers-grid">
+        <div class="stat-item">
+          <div class="stat-number" id="stat-1">0</div>
+          <p class="stat-label">interviews conducted</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-2">0</div>
+          <p class="stat-label">candidate satisfaction</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-3" style="opacity:0;">Zero</div>
+          <p class="stat-label">scheduling conflicts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 — PHILOSOPHY
+       ============================================================ -->
+  <section class="philosophy-section" id="philosophy">
+    <div class="section-inner">
+      <h2 class="philosophy-quote">
+        <!-- Words will be wrapped via JS if needed, or we pre-wrap -->
+        <span class="word">We</span>
+        <span class="word">did</span>
+        <span class="word">not</span>
+        <span class="word">optimize</span>
+        <span class="word">the</span>
+        <span class="word">interview.</span>
+        <br />
+        <span class="word">We</span>
+        <span class="word">replaced</span>
+        <span class="word">it.</span>
+      </h2>
+      <p class="philosophy-attribution">InterviewHire — Built for teams that cannot afford to hire wrong.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7 — CONTACT
+       ============================================================ -->
+  <section class="contact-section" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <!-- Left -->
+        <div class="contact-text">
+          <h2>Start hiring differently.</h2>
+          <p>Tell us about your team and we will show you what autonomous hiring looks like for your pipeline.</p>
+          <div class="contact-links">
+            <a href="mailto:hello@interviehire.com" data-hover>hello@interviehire.com</a>
+            <a href="https://linkedin.com/company/interviehire" target="_blank" rel="noopener" data-hover>LinkedIn →</a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <form class="contact-form" id="contact-form" autocomplete="off">
+          <div class="form-field">
+            <input type="text" id="field-name" name="name" placeholder=" " required />
+            <label for="field-name">Name</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="form-field">
+            <input type="email" id="field-email" name="email" placeholder=" " required />
+            <label for="field-email">Work email</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="form-field">
+            <input type="text" id="field-company" name="company" placeholder=" " required />
+            <label for="field-company">Company</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="form-field">
+            <textarea id="field-message" name="message" rows="3" placeholder=" "></textarea>
+            <label for="field-message">Message</label>
+            <div class="field-line"></div>
+          </div>
+          <button type="submit" class="submit-btn" data-hover>
+            <span class="btn-text">Get a demo</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="section-inner">
+      <div class="footer-inner">
+        <img src="Logo.png" alt="InterviewHire" class="footer-logo" />
+        <span class="footer-copy">&copy; 2026 InterviewHire. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#" data-hover>Privacy</a>
+          <a href="#" data-hover>Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App script — loaded after GSAP -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
